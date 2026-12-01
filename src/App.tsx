@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bell, Search, X } from 'lucide-react';
 import { AssistentView } from './components/AssistentView';
+import { ConceptBadge } from './components/ConceptBadge';
+import { FinanzenView } from './components/FinanzenView';
 import { HeimvorteilView } from './components/HeimvorteilView';
 import { HomeView } from './components/HomeView';
 import { KlartextView } from './components/KlartextView';
@@ -12,7 +14,9 @@ import {
   ProfileModal,
 } from './components/ProfileModal';
 import { SPassView } from './components/SPassView';
+import { TextLogo } from './components/TextLogo';
 import { UeberweisenView } from './components/UeberweisenView';
+import { VorteileView } from './components/VorteileView';
 import {
   DEMO_BALANCE_EUR,
   DISCLAIMER_TEXT,
@@ -23,6 +27,7 @@ import {
 import {
   BonusAction,
   ChatMsg,
+  FinanzenSection,
   HeimvorteilTx,
   RegionId,
   TabId,
@@ -50,21 +55,23 @@ function buildScriptedReply(text: string, nums: UserNumbers): string {
     )} €) sind das rund ${diff} € weniger Zinsen im Jahr.`;
   }
   if (lower.includes('wohnung') || lower.includes('miete')) {
-    return `Dein Einkommensnachweis liegt bei 1.450 € netto (Beispiel). Bei der 3×-Kaltmiete-Regel passt eine Kaltmiete bis 483 € — im Tab S-Pass kannst du das direkt als Ja/Nein-Nachweis testen.`;
+    return `Dein Einkommensnachweis liegt bei 1.450 € netto (Beispiel). Bei der 3×-Kaltmiete-Regel passt eine Kaltmiete bis 483 € — im S-Pass kannst du das direkt als Ja/Nein-Nachweis testen.`;
   }
   if (lower.includes('brief') || lower.includes('beitragsservice')) {
     return `Im Brief-Decoder liegt ein Beispielschreiben des Beitragsservice über 55,08 € (Frist 28.11.2026). Falls du BAföG bekommst, lässt sich im Anspruchs-Radar direkt eine Befreiung vorbereiten.`;
   }
   if (lower.includes('sparplan') || lower.includes('invest')) {
-    return `Auf dem Startbildschirm kannst du einen Sparplan ab 1 € pro Monat einstellen und deinen Heimvorteil-Bonus automatisch dazulegen. Angezeigt wird nur deine eingezahlte Summe, ohne Renditeprognose.`;
+    return `Unter Finanzen › Anlegen kannst du einen Sparplan ab 1 € pro Monat einstellen und deinen Bonus aus der S-Vorteilswelt automatisch dazulegen. Angezeigt wird nur deine eingezahlte Summe, ohne Renditeprognose.`;
   }
   return `Gute Frage! Zu deinen Beispiel-Zahlen (Tagesgeld ${nums.tagesgeld.toLocaleString(
     'de-DE'
-  )} €, Kaltmiete ${nums.kaltmiete} €) findest du die Details direkt in Klartext, S-Pass oder Heimvorteil. Wenn du möchtest, verbinde ich dich jederzeit mit Frau Yilmaz.`;
+  )} €, Kaltmiete ${nums.kaltmiete} €) findest du die Details direkt in Klartext, S-Pass oder Vorteile. Wenn du möchtest, verbinde ich dich jederzeit mit Frau Yilmaz.`;
 }
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('start');
+  const [finanzenSection, setFinanzenSection] =
+    useState<FinanzenSection>('konto');
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,7 +109,7 @@ export default function App() {
     {
       id: 'm-init',
       sender: 'ai',
-      text: 'Hallo Mia! Ich bin dein s / One Assistent. Frag mich zu Nachrichten in Klartext, zu Briefen im S-Pass oder zu deinem Budget.',
+      text: 'Hallo Mia! Ich bin dein s / One Assistent, inspiriert vom Sparkassen-Chatbot Linda. Frag mich zu Nachrichten in Klartext, zu Briefen im S-Pass, zu deinem Sparplan oder zu deinem Budget.',
       time: '09:41',
     },
   ]);
@@ -201,9 +208,10 @@ export default function App() {
 
   const tabTitles: Record<TabId, string> = {
     start: 'Guten Tag, Mia',
+    finanzen: 'Finanzen',
+    vorteile: 'Vorteile',
     klartext: 'Klartext',
     spass: 'S-Pass',
-    heimvorteil: 'Heimvorteil',
     assistent: 'Assistent',
     ueberweisen: 'Überweisen',
   };
@@ -234,14 +242,8 @@ export default function App() {
               <div className="flex items-center justify-between gap-3 sm:block min-w-0">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <img
-                      src="/assets/aistudio/s-one-logo.png"
-                      alt="s / One Logo"
-                      className="lg:hidden h-7 w-auto object-contain select-none pointer-events-none shrink-0"
-                    />
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full glass-inset text-[var(--label-2)]">
-                      Konzept · Beispieldaten
-                    </span>
+                    <TextLogo className="lg:hidden text-[22px] shrink-0" />
+                    <ConceptBadge />
                   </div>
                   <div className="text-[20px] sm:text-[24px] font-bold tracking-[-0.02em] text-white truncate mt-1">
                     {tabTitles[activeTab]}
@@ -349,7 +351,23 @@ export default function App() {
                   onSelectTab={setActiveTab}
                   onShowToast={showToast}
                   onOpenOnboarding={() => setOnboardingOpen(true)}
+                  onOpenAnlegen={() => {
+                    setFinanzenSection('anlegen');
+                    setActiveTab('finanzen');
+                  }}
                   monthlyBonusEur={totalBonusEur}
+                />
+              )}
+
+              {activeTab === 'finanzen' && (
+                <FinanzenView
+                  section={finanzenSection}
+                  onChangeSection={setFinanzenSection}
+                  balanceEur={balanceEur}
+                  transfers={transfers}
+                  monthlyBonusEur={totalBonusEur}
+                  onOpenTransfer={() => setActiveTab('ueberweisen')}
+                  onShowToast={showToast}
                 />
               )}
 
@@ -357,7 +375,7 @@ export default function App() {
                 <UeberweisenView
                   balanceEur={balanceEur}
                   transfers={transfers}
-                  onBackToStart={() => setActiveTab('start')}
+                  onBackToStart={() => setActiveTab('finanzen')}
                   onExecuteTransfer={handleExecuteTransfer}
                   onShowToast={showToast}
                 />
@@ -378,7 +396,11 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'heimvorteil' && (
+              {activeTab === 'vorteile' && (
+                <VorteileView
+                  totalBonusEur={totalBonusEur}
+                  onShowToast={showToast}
+                >
                 <HeimvorteilView
                   region={region}
                   onChangeRegion={setRegion}
@@ -390,6 +412,7 @@ export default function App() {
                   onChangeClub={setSelectedClub}
                   onSimulateLocalPayment={handleSimulateLocalPayment}
                 />
+                </VorteileView>
               )}
 
               {activeTab === 'assistent' && (
@@ -427,9 +450,12 @@ export default function App() {
         >
           <div className="w-full max-w-md glass-thick rounded-[28px] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-white">
-                Suche &amp; Schnellzugriff
-              </h2>
+              <div>
+                <ConceptBadge />
+                <h2 className="text-[17px] font-semibold text-white mt-1">
+                  Suche &amp; Schnellzugriff
+                </h2>
+              </div>
               <button
                 type="button"
                 onClick={() => {
@@ -458,12 +484,13 @@ export default function App() {
             <div className="space-y-2">
               {(
                 [
-                  ['start', 'Start · Giro, Gesamtes Vermögen & Kassenbons'],
-                  ['ueberweisen', 'Überweisen · S/One, Wero, Banken, Gruppen, Krypton & Spenden'],
-                  ['klartext', 'Klartext · EZB & Strompreis in Euro'],
-                  ['spass', 'S-Pass · Ja/Nein-Nachweis & Brief-Decoder'],
-                  ['heimvorteil', 'Heimvorteil · Kiez-Bonus vor Ort'],
-                  ['assistent', 'Assistent · KI & Frau Yilmaz'],
+                  ['start', 'Start · Übersicht, Vermögen & Kassenbons'],
+                  ['finanzen', 'Finanzen · Konto, Umsätze & Anlegen'],
+                  ['ueberweisen', 'Überweisen · s / One, Wero, Banken, Gruppen & Spenden'],
+                  ['vorteile', 'Vorteile · S-Vorteilswelt & Kiez-Bonus'],
+                  ['klartext', 'Klartext · Nachrichten in Euro'],
+                  ['spass', 'S-Pass · Dokumente, Nachweise & Brief-Decoder'],
+                  ['assistent', 'Assistent · Chat & Frau Yilmaz'],
                 ] as [TabId, string][]
               )
                 .filter(([, label]) =>
@@ -498,9 +525,12 @@ export default function App() {
         >
           <div className="w-full max-w-md glass-thick rounded-[28px] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-white">
-                Mitteilungen (Beispiel)
-              </h2>
+              <div>
+                <ConceptBadge />
+                <h2 className="text-[17px] font-semibold text-white mt-1">
+                  Mitteilungen
+                </h2>
+              </div>
               <button
                 type="button"
                 onClick={() => setNotifOpen(false)}
@@ -539,7 +569,7 @@ export default function App() {
                   Neue Artikel in Klartext
                 </div>
                 <div className="text-[12px] text-[var(--label-2)] mt-0.5">
-                  Handelsblatt · Vorsorgedepot, EZB &amp; Immobilien
+                  Vorsorgedepot, EZB &amp; Mieten in Euro erklärt
                 </div>
               </button>
             </div>

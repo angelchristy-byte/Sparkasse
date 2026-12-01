@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   MessageSquare,
+  Newspaper,
   PiggyBank,
   Receipt,
   ScanLine,
@@ -13,6 +15,7 @@ import {
   EXPENSE_CATEGORIES,
   EXTRA_RECEIPTS,
   INITIAL_RECEIPTS,
+  KLARTEXT_NEWS,
 } from '../data/mockData';
 import {
   DigitalReceipt,
@@ -29,6 +32,7 @@ interface HomeViewProps {
   onSelectTab: (tab: TabId) => void;
   onShowToast: (message: string) => void;
   onOpenOnboarding: () => void;
+  onOpenAnlegen: () => void;
   monthlyBonusEur: number;
 }
 
@@ -37,11 +41,10 @@ export function HomeView({
   onSelectTab,
   onShowToast,
   onOpenOnboarding,
+  onOpenAnlegen,
   monthlyBonusEur,
 }: HomeViewProps) {
   const [displayBalance, setDisplayBalance] = useState<number>(balanceEur);
-  const [sparplanRate, setSparplanRate] = useState<number>(25);
-  const [autoAddBonus, setAutoAddBonus] = useState<boolean>(true);
   const [receipts, setReceipts] = useState<DigitalReceipt[]>(INITIAL_RECEIPTS);
   const [extraIndex, setExtraIndex] = useState<number>(0);
   const [selectedCategory, setSelectedCategory] = useState<
@@ -53,7 +56,6 @@ export function HomeView({
   const [expandedBonId, setExpandedBonId] = useState<string>(
     INITIAL_RECEIPTS[0].id
   );
-  const sparplanRef = useRef<HTMLDivElement>(null);
 
   const expenseBreakdown = useMemo(() => {
     const totals: Record<ExpenseCategoryId, number> = {
@@ -135,14 +137,6 @@ export function HomeView({
     return () => cancelAnimationFrame(rafId);
   }, [balanceEur]);
 
-  const effectiveMonthlyContribution =
-    sparplanRate + (autoAddBonus ? monthlyBonusEur : 0);
-  const annualPaidIn = effectiveMonthlyContribution * 12;
-
-  const scrollToSparplan = () => {
-    sparplanRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-
   return (
     <div className="space-y-4">
       {/* Hero Portfolio / Account Balance Card */}
@@ -170,11 +164,11 @@ export function HomeView({
 
           <button
             type="button"
-            onClick={scrollToSparplan}
+            onClick={onOpenAnlegen}
             className="min-h-[48px] glass-btn text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer px-3"
           >
             <PiggyBank className="w-4 h-4 shrink-0 text-[#34C759]" />
-            <span>Sparplan</span>
+            <span>Anlegen</span>
           </button>
 
           <button
@@ -435,73 +429,45 @@ export function HomeView({
         )}
       </GlassCard>
 
-      {/* Investieren ab 1 € + Konto in Minuten */}
+      {/* Klartext news teaser + Konto in Minuten */}
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         <GlassCard className="lg:col-span-3 p-4 sm:p-6">
-          <div ref={sparplanRef} className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-3 mb-3">
             <div>
               <span className="text-[12px] font-medium text-[var(--label-2)]">
-                Sparplan · S-Neo Konzept
+                Klartext · Nachrichten in Euro
               </span>
               <h2 className="text-[18px] font-semibold text-white mt-0.5">
-                Investieren ab 1 €
+                Was heute dein Geld betrifft
               </h2>
             </div>
-            <span className="text-[22px] font-bold text-white tabular-nums">
-              {formatEur(sparplanRate)}
-              <span className="text-[13px] font-normal text-[var(--label-2)]"> / Monat</span>
-            </span>
+            <Newspaper className="w-5 h-5 text-[var(--label-2)] shrink-0" />
           </div>
-
-          <div className="mt-4">
-            <label htmlFor="sparplan-slider" className="sr-only">
-              Monatlicher Sparbetrag
-            </label>
-            <input
-              id="sparplan-slider"
-              type="range"
-              min={1}
-              max={200}
-              step={1}
-              value={sparplanRate}
-              onChange={(e) => setSparplanRate(Number(e.target.value))}
-              className="w-full"
-            />
-            <div className="flex justify-between text-[12px] text-[var(--label-2)] mt-1.5 tabular-nums">
-              <span>1 €</span>
-              <span>100 €</span>
-              <span>200 €</span>
-            </div>
+          <div className="space-y-2">
+            {KLARTEXT_NEWS.slice(0, 3).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectTab('klartext')}
+                className="w-full text-left glass-inset p-3.5 hover:bg-white/[0.10] transition-colors cursor-pointer"
+              >
+                <div className="text-[11px] font-medium text-[var(--label-2)]">
+                  {item.topic}
+                </div>
+                <div className="text-[14px] font-semibold text-white mt-0.5 leading-snug">
+                  {item.headline}
+                </div>
+              </button>
+            ))}
           </div>
-
-          <label className="mt-4 flex items-center justify-between gap-3 p-3.5 glass-inset cursor-pointer min-h-[52px]">
-            <div>
-              <div className="text-[14px] font-medium text-white">
-                Bonus automatisch dazulegen
-              </div>
-              <div className="text-[12px] text-[var(--label-2)] tabular-nums">
-                Aktuell +{formatEur(monthlyBonusEur)} aus Heimvorteil (Beispiel)
-              </div>
-            </div>
-            <input
-              type="checkbox"
-              checked={autoAddBonus}
-              onChange={(e) => setAutoAddBonus(e.target.checked)}
-              className="w-5 h-5 accent-[#34C759] rounded cursor-pointer shrink-0"
-            />
-          </label>
-
-          <div className="mt-4 pt-4 border-t border-white/[0.10] flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[14px] text-[var(--label-2)]">
-              Einzahlung pro Jahr (ohne Renditeprognose)
-            </span>
-            <span className="text-[20px] font-bold text-[#34C759] tabular-nums">
-              {formatEur(annualPaidIn)}
-            </span>
-          </div>
-          <p className="text-[12px] text-[var(--label-2)] mt-1">
-            Reine Summe deiner eigenen Einzahlungen. Keine Anlageberatung und keine Renditezusage.
-          </p>
+          <button
+            type="button"
+            onClick={() => onSelectTab('klartext')}
+            className="mt-3 min-h-[40px] px-4 glass-btn text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Alle Nachrichten</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </GlassCard>
 
         {/* Konto in Minuten CTA */}

@@ -393,7 +393,7 @@ export function StartWidgetsSection({
                       </div>
                       <button
                         type="button"
-                        onClick={() => onSelectTab('heimvorteil')}
+                        onClick={() => onSelectTab('vorteile')}
                         className="w-full min-h-[38px] glass-btn text-[12px] font-semibold cursor-pointer"
                       >
                         Lokale Shops im Heimvorteil ansehen

@@ -1,10 +1,37 @@
 export type TabId =
   | 'start'
+  | 'finanzen'
+  | 'vorteile'
   | 'klartext'
   | 'spass'
-  | 'heimvorteil'
   | 'assistent'
   | 'ueberweisen';
+
+export type FinanzenSection = 'konto' | 'anlegen';
+
+export interface AccountTx {
+  id: string;
+  counterparty: string;
+  purpose: string;
+  amountEur: number;
+  dateLabel: string;
+}
+
+export interface Holding {
+  id: string;
+  name: string;
+  kind: string;
+  valueEur: number;
+  monthlyEur: number;
+}
+
+export interface VorteilOffer {
+  id: string;
+  partner: string;
+  category: string;
+  benefit: string;
+  detail: string;
+}
 export type Timeframe = '1T' | '1W' | '1M' | '1J' | 'Max';
 export type RegionId = 'berlin' | 'koeln' | 'muenchen';
 export type BonusAction = 'auszahlen' | 'sparen' | 'spenden';
@@ -39,7 +66,8 @@ export interface KlartextNewsItem {
   topic: string;
   headline: string;
   summary: string;
-  url: string;
+  /** Optional external link; sample articles have none. */
+  url?: string;
   hasFormula: boolean;
   computeEuroLine: (nums: UserNumbers) => string;
   computeFormula: (nums: UserNumbers) => string;

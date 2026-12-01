@@ -163,8 +163,13 @@
 }
 
 /* Cards, sidebar, panels */
-.glass {
+/* :not(.fixed) keeps Tailwind's `fixed` working on the sidebar; this unlayered
+   rule would otherwise override the layered utility. */
+.glass:not(.fixed) {
   position: relative;
+}
+
+.glass {
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);

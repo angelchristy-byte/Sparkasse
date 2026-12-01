@@ -59,12 +59,12 @@ export function AssistentView({
               <h1 className="text-[17px] font-semibold text-white leading-tight">
                 {adviserMode
                   ? 'Frau Yilmaz · Beraterin deiner Sparkasse vor Ort (Beispiel)'
-                  : 's / One KI-Assistent'}
+                  : 's / One Assistent'}
               </h1>
               <p className="text-[12px] text-[var(--label-2)] mt-0.5">
                 {adviserMode
                   ? 'Verlauf vollständig übergeben · persönliche Beratung'
-                  : 'Vorgefertigte Beispielantworten ohne echte API-Anbindung'}
+                  : 'Inspiriert vom Sparkassen-Chatbot Linda · vorgefertigte Beispielantworten, keine echte KI'}
               </p>
             </div>
           </div>
