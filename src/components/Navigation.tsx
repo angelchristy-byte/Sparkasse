@@ -1,14 +1,16 @@
 import {
   FileCheck2,
+  Gift,
   Home,
-  MapPin,
   MessageSquare,
   Newspaper,
   UserCheck,
+  Wallet,
 } from 'lucide-react';
 import { motion, MotionConfig } from 'motion/react';
 import { DISCLAIMER_TEXT } from '../data/mockData';
 import { TabId } from '../types';
+import { TextLogo } from './TextLogo';
 
 interface NavigationProps {
   activeTab: TabId;
@@ -16,13 +18,34 @@ interface NavigationProps {
   onJumpToAdviser: () => void;
 }
 
-const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
+type NavItem = { id: TabId; label: string; icon: typeof Home };
+
+// Mobile tab bar: five main areas. Klartext opens from the news feed on Start.
+const MOBILE_NAV_ITEMS: NavItem[] = [
   { id: 'start', label: 'Start', icon: Home },
-  { id: 'klartext', label: 'Klartext', icon: Newspaper },
+  { id: 'finanzen', label: 'Finanzen', icon: Wallet },
+  { id: 'vorteile', label: 'Vorteile', icon: Gift },
   { id: 'spass', label: 'S-Pass', icon: FileCheck2 },
-  { id: 'heimvorteil', label: 'Heimvorteil', icon: MapPin },
   { id: 'assistent', label: 'Assistent', icon: MessageSquare },
 ];
+
+// Desktop sidebar has room for Klartext as its own entry.
+const DESKTOP_NAV_ITEMS: NavItem[] = [
+  MOBILE_NAV_ITEMS[0],
+  MOBILE_NAV_ITEMS[1],
+  MOBILE_NAV_ITEMS[2],
+  { id: 'klartext', label: 'Klartext', icon: Newspaper },
+  MOBILE_NAV_ITEMS[3],
+  MOBILE_NAV_ITEMS[4],
+];
+
+/** Sub-screens that highlight their parent tab. */
+function isTabActive(activeTab: TabId, itemId: TabId, mobile: boolean) {
+  if (activeTab === itemId) return true;
+  if (activeTab === 'ueberweisen' && itemId === 'finanzen') return true;
+  if (mobile && activeTab === 'klartext' && itemId === 'start') return true;
+  return false;
+}
 
 const LENS_SPRING = {
   type: 'spring' as const,
@@ -42,22 +65,16 @@ export function Navigation({
         <div>
           {/* Top Brand Lockup */}
           <div className="px-2 pt-1 pb-6">
-            <img
-              src="/assets/aistudio/s-one-logo.png"
-              alt="s / One Logo"
-              className="h-9 w-auto object-contain select-none pointer-events-none"
-            />
+            <TextLogo className="text-[30px]" />
             <div className="text-[12px] text-[var(--label-2)] mt-1.5 truncate">
-              Sparkasse · Konzept 2030
+              Konzept für junge Kund:innen
             </div>
           </div>
 
           <nav aria-label="Hauptnavigation" className="space-y-1.5">
-            {NAV_ITEMS.map((item) => {
+            {DESKTOP_NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const isActive =
-                activeTab === item.id ||
-                (activeTab === 'ueberweisen' && item.id === 'start');
+              const isActive = isTabActive(activeTab, item.id, false);
               return (
                 <button
                   key={item.id}
@@ -112,11 +129,9 @@ export function Navigation({
         className="lg:hidden fixed left-3 right-3 z-30 glass-thick rounded-full p-1.5"
       >
         <div className="grid grid-cols-5 gap-1">
-          {NAV_ITEMS.map((item) => {
+          {MOBILE_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive =
-              activeTab === item.id ||
-              (activeTab === 'ueberweisen' && item.id === 'start');
+            const isActive = isTabActive(activeTab, item.id, true);
             return (
               <button
                 key={item.id}

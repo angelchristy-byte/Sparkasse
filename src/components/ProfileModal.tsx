@@ -17,6 +17,7 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
+import { ConceptBadge } from './ConceptBadge';
 
 export interface ProfileAvatarState {
   imageUrl: string | null;
@@ -255,8 +256,11 @@ export function ProfileModal({
               </button>
             )}
             <div>
-              <div className="text-[12px] font-medium text-[var(--label-2)]">
-                {headerMeta.kicker}
+              <div className="flex flex-wrap items-center gap-2">
+                <ConceptBadge />
+                <span className="text-[12px] font-medium text-[var(--label-2)]">
+                  {headerMeta.kicker}
+                </span>
               </div>
               <h2 className="text-[19px] font-bold text-white leading-tight">
                 {headerMeta.title}

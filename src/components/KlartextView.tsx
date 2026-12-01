@@ -32,12 +32,12 @@ export function KlartextView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Header + Notice Badges */}
       <GlassCard className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="text-[12px] font-medium px-3 py-1 rounded-full glass-inset text-white">
-            Handelsblatt · Aktuelle Artikel
+            Wirtschaftsnews · Beispielartikel
           </span>
           <span className="text-[12px] font-medium px-3 py-1 rounded-full glass-inset text-[var(--label-2)]">
             Euro-Einordnung · Beispieldaten
@@ -48,7 +48,7 @@ export function KlartextView({
           Klartext · Was bedeutet das für dein Geld?
         </h1>
         <p className="text-[14px] text-[var(--label-2)] mt-1.5 leading-relaxed">
-          Aktuelle Wirtschafts- und Finanzartikel vom Handelsblatt – sachlich zusammengefasst und direkt für deine Zahlen in Euro eingeordnet.
+          Wirtschafts- und Finanznachrichten, sachlich zusammengefasst und direkt für deine Zahlen in Euro eingeordnet. Alle Artikel sind Beispiele.
         </p>
 
         {/* Deine Zahlen */}
@@ -177,15 +177,17 @@ export function KlartextView({
                     </button>
                   )}
 
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[40px] px-4 glass-btn text-[var(--label-2)] hover:text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Zum Handelsblatt-Artikel</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] px-4 glass-btn text-[var(--label-2)] hover:text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>Zum Artikel</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
