@@ -138,10 +138,11 @@ export function HomeView({
   }, [balanceEur]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Hero Portfolio / Account Balance Card */}
-      <GlassCard className="p-4 sm:p-6">
-        <div className="mb-2">
+      <GlassCard className="p-5 sm:p-6 overflow-hidden">
+        <span className="slash-watermark" aria-hidden="true" />
+        <div className="mb-2 relative">
           <span className="text-[13px] font-medium text-[var(--label-2)]">
             Giro &amp; Rücklagen · Beispielkonto
           </span>
@@ -156,7 +157,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onSelectTab('ueberweisen')}
-            className="min-h-[48px] glass-btn glass-btn-primary text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer px-3"
+            className="min-h-[48px] glass-btn glass-btn-primary text-[13px] sm:text-[14px] font-semibold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer px-2 sm:px-3"
           >
             <ArrowUpRight className="w-4 h-4 shrink-0" />
             <span>Überweisen</span>
@@ -165,7 +166,7 @@ export function HomeView({
           <button
             type="button"
             onClick={onOpenAnlegen}
-            className="min-h-[48px] glass-btn text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer px-3"
+            className="min-h-[48px] glass-btn text-[13px] sm:text-[14px] font-semibold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer px-2 sm:px-3"
           >
             <PiggyBank className="w-4 h-4 shrink-0 text-[#34C759]" />
             <span>Anlegen</span>
@@ -174,7 +175,7 @@ export function HomeView({
           <button
             type="button"
             onClick={() => onSelectTab('assistent')}
-            className="min-h-[48px] glass-btn text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer px-3"
+            className="min-h-[48px] glass-btn text-[13px] sm:text-[14px] font-semibold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer px-2 sm:px-3"
           >
             <MessageSquare className="w-4 h-4 shrink-0 text-[#0A84FF]" />
             <span>Assistent</span>

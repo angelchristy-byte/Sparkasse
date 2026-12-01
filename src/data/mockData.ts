@@ -311,17 +311,17 @@ export const EXPENSE_CATEGORIES: {
   color: string;
 }[] = [
   { id: 'lebensmittel', label: 'Lebensmittel', color: '#34C759' },
-  { id: 'bargeld', label: 'Bargeld', color: '#FFD60A' },
+  { id: 'bargeld', label: 'Bargeld', color: '#64D2FF' },
   { id: 'restaurant', label: 'Restaurant', color: '#FF9F0A' },
   { id: 'vertraege', label: 'Verträge', color: '#0A84FF' },
-  { id: 'miete', label: 'Miete', color: '#BF5AF2' },
-  { id: 'freizeit', label: 'Freizeit', color: '#FF6961' },
+  { id: 'miete', label: 'Miete', color: '#B79CFF' },
+  { id: 'freizeit', label: 'Freizeit', color: '#FF6F61' },
 ];
 
 export const INITIAL_RECEIPTS: DigitalReceipt[] = [
   {
     id: 'bon-rewe',
-    merchant: 'REWE Markt (Beispiel)',
+    merchant: 'Supermarkt am Kiez (Beispiel)',
     initial: 'R',
     dateLabel: 'Heute · 14:22',
     items: [
@@ -436,7 +436,7 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     label: 'Erspartes und Fonds',
     subtitle: 'Tagesgeld & Deka-Fonds',
     amountEur: 5200.0,
-    color: '#BF5AF2',
+    color: '#B79CFF',
   },
   {
     id: 'credit',
@@ -444,7 +444,7 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     subtitle: 'Kreditkarte & Ratenrahmen',
     amountEur: -420.0,
     isLiability: true,
-    color: '#FF6961',
+    color: '#FF6F61',
   },
   {
     id: 'crypto',
@@ -458,7 +458,7 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     label: 'Verknüpft',
     subtitle: 'Externe Konten · Multibanking',
     amountEur: 2150.0,
-    color: '#5AC8FA',
+    color: '#64D2FF',
   },
 ];
 

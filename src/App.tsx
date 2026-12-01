@@ -246,6 +246,9 @@ export default function App() {
                     <ConceptBadge />
                   </div>
                   <div className="text-[20px] sm:text-[24px] font-bold tracking-[-0.02em] text-white truncate mt-1">
+                    {activeTab !== 'start' && (
+                      <span className="slash" aria-hidden="true" />
+                    )}
                     {tabTitles[activeTab]}
                   </div>
                 </div>

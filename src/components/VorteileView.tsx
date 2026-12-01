@@ -39,7 +39,7 @@ export function VorteileView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <GlassCard className="p-4 sm:p-6">
         <div className="flex items-center gap-2 mb-2">
           <Gift className="w-4 h-4 text-[#FF9F0A]" />

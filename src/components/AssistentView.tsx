@@ -40,7 +40,7 @@ export function AssistentView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Main Chat Container */}
       <GlassCard className="p-4 sm:p-6 flex flex-col">
         {/* Header / Mode Indicator */}
@@ -87,7 +87,7 @@ export function AssistentView({
             if (msg.sender === 'user') {
               return (
                 <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-[85%] sm:max-w-[72%] bg-[#E30613]/60 border border-[#FF8C8C]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] text-white rounded-[20px] rounded-br-md px-4 py-3 text-[14px] leading-relaxed">
+                  <div className="max-w-[85%] sm:max-w-[72%] bg-gradient-to-br from-[#DC143C]/70 to-[#C2188F]/60 border border-[#FFA0BE]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] text-white rounded-[20px] rounded-br-md px-4 py-3 text-[14px] leading-relaxed">
                     <p>{msg.text}</p>
                     <div className="text-[11px] text-white/80 text-right mt-1 tabular-nums">
                       {msg.time}

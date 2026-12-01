@@ -40,7 +40,7 @@ export function FinanzenView({
   onShowToast,
 }: FinanzenViewProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div
         role="tablist"
         aria-label="Finanzen Bereiche"
@@ -112,7 +112,8 @@ function KontoSection({
 
   return (
     <>
-      <GlassCard className="p-4 sm:p-6">
+      <GlassCard className="p-5 sm:p-6 overflow-hidden">
+        <span className="slash-watermark" aria-hidden="true" />
         <div className="text-[13px] font-medium text-[var(--label-2)]">
           Girokonto · Mia Lindner (Beispiel)
         </div>
@@ -213,7 +214,8 @@ function AnlegenSection({
 
   return (
     <>
-      <GlassCard className="p-4 sm:p-6">
+      <GlassCard className="p-5 sm:p-6 overflow-hidden">
+        <span className="slash-watermark" aria-hidden="true" />
         <div className="text-[13px] font-medium text-[var(--label-2)]">
           Depot · inspiriert von S-Neo (Beispiel)
         </div>

@@ -35,7 +35,7 @@ export function HeimvorteilView({
   const currentRegion = REGIONS[region];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Hero Regional Bonus Card */}
       <GlassCard className="p-4 sm:p-6">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-5 items-stretch">

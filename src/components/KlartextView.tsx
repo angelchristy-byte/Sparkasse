@@ -32,7 +32,7 @@ export function KlartextView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Header + Notice Badges */}
       <GlassCard className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-3">

@@ -574,7 +574,7 @@ export function UeberweisenView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Top Navigation & Account Context Card */}
       <GlassCard className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
