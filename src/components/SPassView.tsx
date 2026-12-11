@@ -77,7 +77,7 @@ export function SPassView({
   }, [claimType, rentPassed, maxRent, kaltmieteInput]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Digital Wallet & Ja/Nein-Nachweis */}
       <GlassCard className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

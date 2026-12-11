@@ -1,6 +1,6 @@
 {
-  "name": "Remix Remix S-Kompass — Verstehen. Erledigen. Profitieren.",
-  "description": "Klickbarer Konzept-Prototyp der Sparkasse Banking-App S-Kompass (HTW Berlin × Sparkasse, AI Promptathon).",
+  "name": "s / One — Verstehen. Erledigen. Profitieren.",
+  "description": "Klickbarer Konzept-Prototyp einer Sparkasse-App für junge Kund:innen (HTW Berlin × Sparkasse, AI Promptathon). Nur Beispieldaten.",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": []
 }

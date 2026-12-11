@@ -46,7 +46,7 @@ const WIDGET_CATALOG: (StartWidgetMeta & { icon: typeof CreditCard; color: strin
     category: 'Verträge',
     description: 'Monatliche Fixkosten wie Deutschlandticket und Streaming gebündelt sehen.',
     icon: Repeat,
-    color: '#BF5AF2',
+    color: '#B79CFF',
   },
   {
     id: 'wechselgeld',
@@ -62,7 +62,7 @@ const WIDGET_CATALOG: (StartWidgetMeta & { icon: typeof CreditCard; color: strin
     category: 'S-Pass',
     description: 'Offene Brief- und Steuerfristen aus dem S-Pass direkt auf Start im Blick.',
     icon: CalendarClock,
-    color: '#FF6961',
+    color: '#FF6F61',
   },
   {
     id: 'kiezbonus',
@@ -70,7 +70,7 @@ const WIDGET_CATALOG: (StartWidgetMeta & { icon: typeof CreditCard; color: strin
     category: 'Heimvorteil',
     description: 'Deinen aktuellen lokalen Cashback-Stand direkt auf der Startseite anzeigen.',
     icon: MapPin,
-    color: '#5AC8FA',
+    color: '#64D2FF',
   },
 ];
 
@@ -393,7 +393,7 @@ export function StartWidgetsSection({
                       </div>
                       <button
                         type="button"
-                        onClick={() => onSelectTab('heimvorteil')}
+                        onClick={() => onSelectTab('vorteile')}
                         className="w-full min-h-[38px] glass-btn text-[12px] font-semibold cursor-pointer"
                       >
                         Lokale Shops im Heimvorteil ansehen

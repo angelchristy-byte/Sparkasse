@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Loader2, ShieldCheck, Smartphone, X } from 'lucide-react';
+import { ConceptBadge } from './ConceptBadge';
+import { TextLogo } from './TextLogo';
 
 interface OnboardingModalProps {
   open: boolean;
@@ -65,9 +67,12 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-3">
           <div>
-            <span className="text-[12px] font-medium text-[var(--label-2)] tabular-nums">
-              Schritt {step} von 3 · Demo-Timer {formatTimer(elapsedSec)}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <ConceptBadge />
+              <span className="text-[12px] font-medium text-[var(--label-2)] tabular-nums">
+                Schritt {step} von 3 · Demo-Timer {formatTimer(elapsedSec)}
+              </span>
+            </div>
             <h2 className="text-[20px] font-bold text-white mt-0.5">
               Konto in Minuten
             </h2>
@@ -181,15 +186,11 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
         {/* Step 3: Fertig */}
         {step === 3 && (
           <div className="space-y-4">
-            {/* Digital Wallet Card Preview featuring the Sparkasse Ribbon Logo */}
+            {/* Digital card preview with the s / One text logo */}
             <div className="glass-rim bg-[rgba(34,38,52,0.70)] p-5 space-y-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <img
-                    src="/assets/aistudio/s-one-logo.png"
-                    alt="s / One Logo"
-                    className="h-6 w-auto object-contain select-none pointer-events-none shrink-0"
-                  />
+                  <TextLogo className="text-[20px] shrink-0" />
                   <span className="text-[13px] font-medium text-[var(--label-2)] truncate">
                     Sparkasse
                   </span>

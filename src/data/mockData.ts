@@ -2,7 +2,10 @@ import {
   BriefLetter,
   DigitalReceipt,
   ExpenseCategoryId,
+  AccountTx,
   HeimvorteilTx,
+  Holding,
+  VorteilOffer,
   KlartextNewsItem,
   ParticipatingShop,
   RadarBenefit,
@@ -36,13 +39,12 @@ export const REGIONS: Record<RegionId, { city: string; bonusName: string }> = {
 export const KLARTEXT_NEWS: KlartextNewsItem[] = [
   {
     id: 'hb-vorsorgedepot',
-    source: 'Handelsblatt · 14.11.2026',
+    source: 'Beispielmeldung · 14.11.2026',
     topic: 'Vorsorge',
     headline:
-      'Rente: „Wer in Eigenregie anlegt, läuft Gefahr, teure Fehler zu begehen“ – zwölf Antworten zum Vorsorgedepot',
+      'Altersvorsorgedepot: Was die neue geförderte Vorsorge für junge Sparer bedeutet',
     summary:
-      'Das Altersvorsorgedepot ersetzt ab 2027 die Riester-Rente und lockt mit staatlicher Förderung. Das sorgt bei vielen Fachleuten für Begeisterung. Doch die neue Förderrente ist nicht in allen Belangen spitze.',
-    url: 'https://www.handelsblatt.com/finanzen/vorsorge/altersvorsorge-sparen/rente-die-zwoelf-wichtigsten-antworten-zum-altersvorsorgedepot/100265976.html',
+      'Das geplante Altersvorsorgedepot soll ab 2027 staatlich gefördert werden. Fachleute sehen Chancen, raten aber dazu, Kosten und Anlagestrategie genau zu prüfen.',
     hasFormula: false,
     computeEuroLine: () =>
       'Start für Neuverträge ab 2027, aktuell keine direkte Euro-Auswirkung auf dein Girokonto. Die Sparkasse bewertet politische Vorhaben nicht.',
@@ -50,13 +52,12 @@ export const KLARTEXT_NEWS: KlartextNewsItem[] = [
   },
   {
     id: 'hb-ezb',
-    source: 'Handelsblatt · 13.11.2026',
+    source: 'Beispielmeldung · 13.11.2026',
     topic: 'Geldpolitik & Zinsen',
     headline:
-      'Notenbank: Merz will nächste Woche deutschen Vorschlag für Posten in EZB-Führung vorlegen',
+      'EZB: Märkte rechnen mit einem kleinen Zinsschritt im Euroraum',
     summary:
-      'Der Bundeskanzler kündigt einen Plan aus Berlin für die EZB-Spitze an. Nach der jüngsten Zinspause richtet sich der Blick am Markt auf den weiteren Zinskurs im Euroraum.',
-    url: 'https://www.handelsblatt.com/finanzen/geldpolitik/notenbank-merz-will-deutschen-vorschlag-fuer-posten-in-ezb-fuehrung-vorlegen/100269750.html',
+      'Nach der jüngsten Zinspause richtet sich der Blick auf den weiteren Kurs der Notenbank. Das betrifft Tagesgeld, Festgeld und Kredite.',
     hasFormula: true,
     computeEuroLine: ({ tagesgeld }) => {
       const diff = (tagesgeld * 0.0025).toLocaleString('de-DE', {
@@ -75,13 +76,12 @@ export const KLARTEXT_NEWS: KlartextNewsItem[] = [
   },
   {
     id: 'hb-immobilien',
-    source: 'Handelsblatt · 14.11.2026',
+    source: 'Beispielmeldung · 14.11.2026',
     topic: 'Wohnen & Immobilien',
     headline:
-      'Immobilien: Bis zu 135 Jahre Preisvorteil – wo sich ein Immobilienkauf rund um Düsseldorf für Pendler lohnt',
+      'Wohnen: Mieten in Großstädten steigen weiter, das Umland holt auf',
     summary:
-      'Die NRW-Landeshauptstadt gilt als eine der teuersten Metropolen Deutschlands. Eine exklusive Auswertung zeigt, welche umliegenden Städte für Pendler besonders attraktiv sind.',
-    url: 'https://www.handelsblatt.com/finanzen/immobilien/immobilien-wo-sich-ein-immobilienkauf-rund-um-duesseldorf-fuer-pendler-lohnt/100266843.html',
+      'Eine Beispiel-Auswertung zeigt: In vielen Großstädten steigen die Angebotsmieten, im Umland fällt der Anstieg geringer aus.',
     hasFormula: true,
     computeEuroLine: ({ kaltmiete }) => {
       const perYear = kaltmiete * 12;
@@ -96,13 +96,12 @@ export const KLARTEXT_NEWS: KlartextNewsItem[] = [
   },
   {
     id: 'hb-energie',
-    source: 'Handelsblatt · 11.11.2026',
+    source: 'Beispielmeldung · 11.11.2026',
     topic: 'Energie & Netze',
     headline:
-      'Energie: Stabile Zahlen, wachsende Netzlast: Eon steigert Ergebnis leicht und hält an Investitionsplänen fest',
+      'Strom: Netzentgelte könnten im kommenden Jahr leicht steigen',
     summary:
-      'Nach dem jüngst bekannt gewordenen Sparprogramm will der Konzern weiter Milliarden in die Netze investieren – ist aber besorgt wegen einer ausstehenden Behördenentscheidung.',
-    url: 'https://www.handelsblatt.com/unternehmen/energie/energie-eon-steigert-ergebnis-leicht-und-haelt-an-investitionsplaenen-fest/100267945.html',
+      'Der Ausbau der Stromnetze kostet Geld. Ein Teil davon landet über die Netzentgelte auf der Stromrechnung privater Haushalte.',
     hasFormula: true,
     computeEuroLine: ({ stromKwh }) => {
       const impact = stromKwh * 0.02;
@@ -115,12 +114,11 @@ export const KLARTEXT_NEWS: KlartextNewsItem[] = [
   },
   {
     id: 'hb-neobroker',
-    source: 'Handelsblatt · 13.11.2026',
+    source: 'Beispielmeldung · 13.11.2026',
     topic: 'Banking & Börse',
-    headline: 'Neobroker: So setzt Trade Republic die Börsen unter Druck',
+    headline: 'Wertpapierhandel: Neue Handelsplätze verändern den Markt',
     summary:
-      'Der Neobroker Trade Republic wickelt inzwischen viele Kundenorders selbst ab – und bedroht damit das Geschäft kleinerer Börsen. Die erheben nun schwere Vorwürfe.',
-    url: 'https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/trade-republic-warum-etablierte-boersen-den-berliner-neobroker-kritisieren/100269404.html',
+      'Immer mehr Orders laufen über günstige Handelsplätze. Etablierte Börsen reagieren mit eigenen Angeboten.',
     hasFormula: false,
     computeEuroLine: () =>
       'Betrifft die Abwicklung im Wertpapierhandel; auf dein laufendes Girokonto hat das keine direkte Auswirkung.',
@@ -313,17 +311,17 @@ export const EXPENSE_CATEGORIES: {
   color: string;
 }[] = [
   { id: 'lebensmittel', label: 'Lebensmittel', color: '#34C759' },
-  { id: 'bargeld', label: 'Bargeld', color: '#FFD60A' },
+  { id: 'bargeld', label: 'Bargeld', color: '#64D2FF' },
   { id: 'restaurant', label: 'Restaurant', color: '#FF9F0A' },
   { id: 'vertraege', label: 'Verträge', color: '#0A84FF' },
-  { id: 'miete', label: 'Miete', color: '#BF5AF2' },
-  { id: 'freizeit', label: 'Freizeit', color: '#FF6961' },
+  { id: 'miete', label: 'Miete', color: '#B79CFF' },
+  { id: 'freizeit', label: 'Freizeit', color: '#FF6F61' },
 ];
 
 export const INITIAL_RECEIPTS: DigitalReceipt[] = [
   {
     id: 'bon-rewe',
-    merchant: 'REWE Markt (Beispiel)',
+    merchant: 'Supermarkt am Kiez (Beispiel)',
     initial: 'R',
     dateLabel: 'Heute · 14:22',
     items: [
@@ -438,7 +436,7 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     label: 'Erspartes und Fonds',
     subtitle: 'Tagesgeld & Deka-Fonds',
     amountEur: 5200.0,
-    color: '#BF5AF2',
+    color: '#B79CFF',
   },
   {
     id: 'credit',
@@ -446,7 +444,7 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     subtitle: 'Kreditkarte & Ratenrahmen',
     amountEur: -420.0,
     isLiability: true,
-    color: '#FF6961',
+    color: '#FF6F61',
   },
   {
     id: 'crypto',
@@ -460,7 +458,112 @@ export const WEALTH_CATEGORIES: WealthCategoryItem[] = [
     label: 'Verknüpft',
     subtitle: 'Externe Konten · Multibanking',
     amountEur: 2150.0,
-    color: '#5AC8FA',
+    color: '#64D2FF',
   },
 ];
 
+
+// --- Finanzen: sample account transactions (all fictional) ---
+export const SAMPLE_IBAN = 'DE00 1005 0000 0000 1234 56';
+
+export const ACCOUNT_TRANSACTIONS: AccountTx[] = [
+  {
+    id: 'a-1',
+    counterparty: 'Werkstudentenjob · Muster GmbH',
+    purpose: 'Gehalt November (Beispiel)',
+    amountEur: 1450,
+    dateLabel: '28.11.',
+  },
+  {
+    id: 'a-2',
+    counterparty: 'WG Kreuzberg',
+    purpose: 'Miete Dezember (Beispiel)',
+    amountEur: -520,
+    dateLabel: '01.12.',
+  },
+  {
+    id: 'a-3',
+    counterparty: 'Supermarkt am Kiez',
+    purpose: 'Kartenzahlung',
+    amountEur: -34.87,
+    dateLabel: '30.11.',
+  },
+  {
+    id: 'a-4',
+    counterparty: 'Deutschlandticket',
+    purpose: 'Monatsabo (Beispiel)',
+    amountEur: -58,
+    dateLabel: '29.11.',
+  },
+  {
+    id: 'a-5',
+    counterparty: 'Café Ecke',
+    purpose: 'Kartenzahlung · Heimvorteil +3 %',
+    amountEur: -4.2,
+    dateLabel: '27.11.',
+  },
+  {
+    id: 'a-6',
+    counterparty: 'Streamingdienst',
+    purpose: 'Abo (Beispiel)',
+    amountEur: -12.99,
+    dateLabel: '26.11.',
+  },
+];
+
+// --- Anlegen: sample depot, inspired by S-Neo (fictional products) ---
+export const SAMPLE_HOLDINGS: Holding[] = [
+  {
+    id: 'etf-welt',
+    name: 'Welt-Aktien ETF (Beispiel)',
+    kind: 'ETF · breit gestreut',
+    valueEur: 642.3,
+    monthlyEur: 25,
+  },
+  {
+    id: 'etf-nachhaltig',
+    name: 'Nachhaltigkeit ETF (Beispiel)',
+    kind: 'ETF · ESG-Kriterien',
+    valueEur: 188.9,
+    monthlyEur: 10,
+  },
+  {
+    id: 'fonds-zins',
+    name: 'Zins-Fonds kurz (Beispiel)',
+    kind: 'Rentenfonds · geringe Schwankung',
+    valueEur: 120,
+    monthlyEur: 0,
+  },
+];
+
+// --- S-Vorteilswelt: sample partner offers (fictional partners) ---
+export const VORTEIL_OFFERS: VorteilOffer[] = [
+  {
+    id: 'kino',
+    partner: 'Kiezkino Lichtspiel (Beispiel)',
+    category: 'Freizeit',
+    benefit: '2 € günstiger',
+    detail: 'Pro Ticket bei Zahlung mit der Sparkassen-Card',
+  },
+  {
+    id: 'rad',
+    partner: 'Radwerkstatt Speiche (Beispiel)',
+    category: 'Mobilität',
+    benefit: '10 % Rabatt',
+    detail: 'Auf Inspektion und Ersatzteile',
+  },
+  {
+    id: 'sprachkurs',
+    partner: 'Sprachschule Babel (Beispiel)',
+    category: 'Bildung',
+    benefit: '1. Monat gratis',
+    detail: 'Deutschkurse für internationale Studierende',
+  },
+  {
+    id: 'reise',
+    partner: 'Reiseportal Fernweh (Beispiel)',
+    category: 'Reisen',
+    benefit: '5 % Cashback',
+    detail: 'Gutschrift direkt aufs Girokonto',
+  },
+];
